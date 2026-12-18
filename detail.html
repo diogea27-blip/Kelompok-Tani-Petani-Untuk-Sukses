@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - Kelompok Tani</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .detail-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .detail-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .detail-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .detail-info h1 {
+            color: #245b32;
+        }
+
+        .tombol-kembali {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #245b32;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 700px) {
+            .detail-card {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Kelompok Tani Petani Untuk Sukses</h2>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="fitur.html">Estimator</a>
+        <a href="kontak.html">Kontak</a>
+    </nav>
+</header>
+
+<main class="detail-container">
+    <div class="detail-card">
+        <img id="fotoProduk" src="assets/img/alat-pertanian-01.jpeg"
+             alt="Foto produk pertanian">
+
+        <div class="detail-info">
+            <h1 id="namaProduk">Detail Produk</h1>
+            <p id="deskripsiProduk"></p>
+
+            <h3>Manfaat Produk</h3>
+            <p id="manfaatProduk"></p>
+
+            <a href="katalog.html" class="tombol-kembali">
+                Kembali ke Katalog
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Kelompok Tani Petani Untuk Sukses</p>
+</footer>
+
+<script>
+const produk = {
+    1: {
+        nama: "Bibit Kopi",
+        foto: "assets/img/kegiatan-penyerahan-bantuan-01.jpeg",
+        deskripsi: "Bibit kopi merupakan salah satu tanaman perkebunan yang dikembangkan oleh kelompok tani.",
+        manfaat: "Dapat dikembangkan menjadi tanaman produktif dan sumber pendapatan petani."
+    },
+
+    2: {
+        nama: "Bibit Alpukat",
+        foto: "assets/img/kegiatan-penyerahan-bantuan-02.jpeg",
+        deskripsi: "Bibit alpukat merupakan tanaman buah yang berpotensi menghasilkan buah bernilai ekonomi.",
+        manfaat: "Mendukung pengembangan kebun buah dan meningkatkan hasil pertanian."
+    },
+
+    3: {
+        nama: "Pupuk Pertanian",
+        foto: "assets/img/alat-pertanian-01.jpeg",
+        deskripsi: "Pupuk digunakan untuk membantu memenuhi kebutuhan nutrisi tanaman.",
+        manfaat: "Mendukung pertumbuhan tanaman sesuai kebutuhan pemupukan."
+    },
+
+    4: {
+        nama: "Alat Pertanian",
+        foto: "assets/img/alat-pertanian-01.jpeg",
+        deskripsi: "Alat pertanian membantu anggota kelompok dalam melaksanakan kegiatan pertanian.",
+        manfaat: "Membantu pekerjaan pertanian menjadi lebih mudah dan efisien."
+    }
+};
+
+const parameter = new URLSearchParams(window.location.search);
+const id = parameter.get("id");
+const data = produk[id];
+
+if (data) {
+    document.getElementById("namaProduk").textContent = data.nama;
+    document.getElementById("fotoProduk").src = data.foto;
+    document.getElementById("fotoProduk").alt = data.nama;
+    document.getElementById("deskripsiProduk").textContent = data.deskripsi;
+    document.getElementById("manfaatProduk").textContent = data.manfaat;
+} else {
+    document.getElementById("namaProduk").textContent = "Produk Tidak Ditemukan";
+    document.getElementById("deskripsiProduk").textContent =
+        "Maaf, produk yang kamu cari tidak tersedia.";
+    document.getElementById("manfaatProduk").textContent = "";
+}
+</script>
+
+</body>
+</html>
