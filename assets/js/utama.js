@@ -31,3 +31,34 @@ if (formKontak) {
 }
 
 console.log("Website Petani Untuk Sukses berhasil dijalankan!");
+
+// ==================================
+// LIGHTBOX GALERI
+// ==================================
+
+const lightbox = document.getElementById("lightbox");
+const gambarBesar = document.getElementById("gambarBesar");
+const keteranganFoto = document.getElementById("keteranganFoto");
+const tutupLightbox = document.getElementById("tutupLightbox");
+
+const fotoGaleri = document.querySelectorAll(".galeri img");
+
+fotoGaleri.forEach((foto) => {
+    foto.style.cursor = "pointer";
+
+    foto.addEventListener("click", function () {
+        lightbox.classList.add("aktif");
+        gambarBesar.src = this.src;
+        keteranganFoto.textContent = this.alt;
+    });
+});
+
+tutupLightbox.addEventListener("click", function () {
+    lightbox.classList.remove("aktif");
+});
+
+lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) {
+        lightbox.classList.remove("aktif");
+    }
+});
