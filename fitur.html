@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estimator Hasil Pertanian</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>🌱 Petani Untuk Sukses</h1>
+        <p>Estimator Hasil Pertanian</p>
+    </header>
+
+    <!-- NAVIGASI -->
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Profil</a>
+        <a href="anggota.html">Anggota</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="fitur.html">Estimator</a>
+        <a href="kontak.html">Kontak</a>
+    </nav>
+
+    <main>
+
+        <section>
+            <h2>🌾 Estimator Hasil Pertanian</h2>
+
+            <p>
+                Fitur ini membantu anggota kelompok tani
+                memperkirakan hasil panen berdasarkan jumlah
+                tanaman dan perkiraan hasil setiap tanaman.
+            </p>
+
+            <!-- FORM ESTIMATOR -->
+            <div class="katalog-produk">
+
+                <form id="formEstimator">
+
+                    <label for="tanaman">
+                        Pilih Jenis Tanaman:
+                    </label>
+
+                    <select id="tanaman" required>
+                        <option value="">-- Pilih Tanaman --</option>
+                        <option value="Pisang">Pisang</option>
+                        <option value="Pepaya">Pepaya</option>
+                        <option value="Alpukat">Alpukat</option>
+                        <option value="Kopi">Kopi</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+
+                    <br><br>
+
+                    <label for="jumlah">
+                        Jumlah Tanaman (pohon):
+                    </label>
+
+                    <input
+                        type="number"
+                        id="jumlah"
+                        min="1"
+                        placeholder="Contoh: 20"
+                        required
+                    >
+
+                    <br><br>
+
+                    <label for="hasil">
+                        Perkiraan Hasil per Tanaman (kg):
+                    </label>
+
+                    <input
+                        type="number"
+                        id="hasil"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Contoh: 10"
+                        required
+                    >
+
+                    <br><br>
+
+                    <button type="submit">
+                        Hitung Hasil Panen
+                    </button>
+
+                    <button type="reset">
+                        Reset
+                    </button>
+
+                </form>
+
+                <!-- HASIL PERHITUNGAN -->
+                <div id="hasilEstimasi" aria-live="polite"></div>
+
+            </div>
+        </section>
+
+        <!-- RIWAYAT -->
+        <section>
+            <h2>📋 Riwayat Estimasi Panen</h2>
+
+            <div id="riwayatEstimasi">
+                <p>Belum ada riwayat perhitungan.</p>
+            </div>
+
+            <button type="button" id="hapusRiwayat">
+                Hapus Riwayat
+            </button>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Kelompok Tani Petani Untuk Sukses</p>
+    </footer>
+
+    <!-- JAVASCRIPT ESTIMATOR -->
+    <script>
+        const form = document.getElementById("formEstimator");
+        const hasilEstimasi = document.getElementById("hasilEstimasi");
+        const riwayatEstimasi = document.getElementById("riwayatEstimasi");
+
+        const kunciPenyimpanan = "riwayatPanen";
+
+        // Membaca riwayat dari localStorage
+        function ambilRiwayat() {
+            return JSON.parse(
+                localStorage.getItem(kunciPenyimpanan) || "[]"
+            );
+        }
+
+        // Menampilkan riwayat
+        function tampilkanRiwayat() {
+            const riwayat = ambilRiwayat();
+
+            if (riwayat.length === 0) {
+                riwayatEstimasi.innerHTML =
+                    "<p>Belum ada riwayat perhitungan.</p>";
+                return;
+            }
+
+            riwayatEstimasi.innerHTML = "";
+
+            riwayat.forEach(function(data) {
+                const item = document.createElement("div");
+
+                item.className = "katalog-produk";
+
+                const judul = document.createElement("h3");
+                judul.textContent = data.tanaman;
+
+                const keterangan = document.createElement("p");
+                keterangan.textContent =
+                    "Jumlah tanaman: " + data.jumlah +
+                    " pohon | Hasil per tanaman: " + data.hasil +
+                    " kg | Total: " + data.total + " kg";
+
+                const tanggal = document.createElement("small");
+                tanggal.textContent = data.tanggal;
+
+                item.append(judul, keterangan, tanggal);
+                riwayatEstimasi.appendChild(item);
+            });
+        }
+
+        // Menghitung hasil panen
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const tanaman =
+                document.getElementById("tanaman").value;
+
+            const jumlah =
+                Number(document.getElementById("jumlah").value);
+
+            const hasil =
+                Number(document.getElementById("hasil").value);
+
+            if (!tanaman || jumlah <= 0 || hasil <= 0 ||
+                !Number.isFinite(jumlah) ||
+                !Number.isFinite(hasil)) {
+
+                hasilEstimasi.textContent =
+                    "Mohon masukkan data yang benar.";
+                return;
+            }
+
+            const total = jumlah * hasil;
+
+            const dataBaru = {
+                tanaman: tanaman,
+                jumlah: jumlah,
+                hasil: hasil,
+                total: Number(total.toFixed(2)),
+                tanggal: new Date().toLocaleString("id-ID")
+            };
+
+            // Menyimpan data
+            const riwayat = ambilRiwayat();
+            riwayat.unshift(dataBaru);
+
+            localStorage.setItem(
+                kunciPenyimpanan,
+                JSON.stringify(riwayat)
+            );
+
+            // Menampilkan hasil
+            hasilEstimasi.textContent =
+                "Estimasi hasil panen " + tanaman +
+                " adalah " + total.toFixed(2) + " kg.";
+
+            tampilkanRiwayat();
+            form.reset();
+        });
+
+        // Menghapus riwayat
+        document.getElementById("hapusRiwayat")
+            .addEventListener("click", function() {
+
+                localStorage.removeItem(kunciPenyimpanan);
+
+                hasilEstimasi.textContent = "";
+
+                tampilkanRiwayat();
+            });
+
+        // Menampilkan data tersimpan saat halaman dibuka
+        tampilkanRiwayat();
+    </script>
+
+</body>
+</html>
