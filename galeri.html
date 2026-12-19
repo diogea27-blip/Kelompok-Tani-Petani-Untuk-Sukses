@@ -4,150 +4,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Galeri - Petani Untuk Sukses</title>
-
+    <title>Galeri | Kelompok Tani Petani Untuk Sukses</title>
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/galeri.css">
 </head>
-
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <h1>🌱 Kelompok Tani Petani Untuk Sukses</h1>
-        <p>Dokumentasi Kegiatan Kelompok Tani</p>
+    <header class="header">
+        <div class="logo">🌱 Kelompok Tani Petani Untuk Sukses</div>
+        <nav class="navbar">
+            <a href="index.html">Beranda</a>
+            <a href="tentang.html">Profil</a>
+            <a href="anggota.html">Anggota</a>
+            <a href="katalog.html">Katalog</a>
+            <a href="bantuan.html">Bantuan</a>
+            <a href="galeri.html" class="active">Galeri</a>
+            <a href="kontak.html">Kontak</a>
+        </nav>
     </header>
 
-    <!-- NAVIGASI -->
-    <nav>
-        <a href="index.html">Beranda</a>
-        <a href="tentang.html">Profil</a>
-        <a href="anggota.html">Anggota</a>
-        <a href="katalog.html">Katalog</a>
-        <a href="bantuan.html">Bantuan</a>
-        <a href="galeri.html">Galeri</a>
-        <a href="kontak.html">Kontak</a>
-    </nav>
-
-    <!-- KONTEN UTAMA -->
-    <main>
-
-        <section>
-            <h2>Galeri Kegiatan Kelompok Tani</h2>
-
+    <main class="gallery-page">
+        <section class="gallery-hero">
+            <span class="gallery-label">DOKUMENTASI KEGIATAN</span>
+            <h1>Galeri Kelompok Tani</h1>
             <p>
-                Berikut adalah dokumentasi kegiatan,
-                bantuan pertanian, kondisi perkebunan,
-                dan hasil pertanian Kelompok Tani
-                Petani Untuk Sukses.
+                Dokumentasi kegiatan, bantuan pertanian, kondisi perkebunan,
+                dan hasil pertanian Kelompok Tani Petani Untuk Sukses.
             </p>
+        </section>
 
-            <!-- DAFTAR 13 FOTO -->
-            <div class="galeri">
+        <section class="gallery-section">
+            <div class="gallery-heading">
+                <div>
+                    <h2>Dokumentasi Foto</h2>
+                    <p>Berbagai kegiatan dan hasil pertanian kelompok tani.</p>
+                </div>
+                <span class="gallery-count">13 Foto</span>
+            </div>
 
-                <figure>
+            <div class="gallery-grid">
+
+                <article class="gallery-card">
                     <img src="assets/img/kegiatan-penyerahan-bantuan-01.jpeg"
-                         alt="Penyerahan bantuan pertanian">
-                    <figcaption>Penyerahan Bantuan Pertanian</figcaption>
-                </figure>
+                         alt="Penyerahan bantuan pertanian" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Penyerahan Bantuan Pertanian</h3>
+                        <p>Dokumentasi penyerahan bantuan kepada kelompok tani.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/kegiatan-penyerahan-bantuan-02.jpeg"
-                         alt="Dokumentasi penyerahan bantuan">
-                    <figcaption>Dokumentasi Penyerahan Bantuan</figcaption>
-                </figure>
+                         alt="Dokumentasi penyerahan bantuan" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Dokumentasi Penyerahan Bantuan</h3>
+                        <p>Kegiatan penyerahan bantuan pertanian.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/alat-pertanian-01.jpeg"
-                         alt="Alat pertanian">
-                    <figcaption>Alat Pertanian</figcaption>
-                </figure>
+                         alt="Alat pertanian" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Alat Pertanian</h3>
+                        <p>Peralatan yang mendukung kegiatan pertanian.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/dokumentasi-kelompok-01.jpeg"
-                         alt="Dokumentasi kelompok tani">
-                    <figcaption>Dokumentasi Kelompok Tani</figcaption>
-                </figure>
+                         alt="Dokumentasi kelompok tani" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Dokumentasi Kelompok Tani</h3>
+                        <p>Kebersamaan anggota kelompok tani.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/kegiatan-kebun-bersama.jpeg"
-                         alt="Kegiatan kebun bersama">
-                    <figcaption>Kegiatan Kebun Bersama</figcaption>
-                </figure>
+                         alt="Kegiatan kebun bersama" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Kegiatan Kebun Bersama</h3>
+                        <p>Aktivitas bersama di lingkungan perkebunan.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/wawancara-kelompok-01.jpeg"
-                         alt="Wawancara kelompok tani">
-                    <figcaption>Wawancara Kelompok Tani</figcaption>
-                </figure>
+                         alt="Wawancara kelompok tani" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Wawancara Kelompok Tani</h3>
+                        <p>Pengumpulan informasi mengenai kelompok tani.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/wawancara-kelompok-02.jpeg"
-                         alt="Dokumentasi wawancara">
-                    <figcaption>Dokumentasi Wawancara</figcaption>
-                </figure>
+                         alt="Dokumentasi wawancara" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Dokumentasi Wawancara</h3>
+                        <p>Dokumentasi kegiatan wawancara.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/lingkungan-pertanian.jpeg"
-                         alt="Lingkungan pertanian">
-                    <figcaption>Lingkungan Pertanian</figcaption>
-                </figure>
+                         alt="Lingkungan pertanian" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Lingkungan Pertanian</h3>
+                        <p>Kondisi lingkungan di sekitar area pertanian.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/perawatan-tanaman.jpeg"
-                         alt="Perawatan tanaman">
-                    <figcaption>Perawatan Tanaman</figcaption>
-                </figure>
+                         alt="Perawatan tanaman" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Perawatan Tanaman</h3>
+                        <p>Kegiatan merawat tanaman pertanian.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/hasil-pisang.jpeg"
-                         alt="Hasil pertanian pisang">
-                    <figcaption>Hasil Pertanian Pisang</figcaption>
-                </figure>
+                         alt="Hasil pertanian pisang" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Hasil Pertanian Pisang</h3>
+                        <p>Salah satu hasil pertanian kelompok.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/kebun-pertanian-01.jpeg"
-                         alt="Kebun pertanian">
-                    <figcaption>Kebun Pertanian</figcaption>
-                </figure>
+                         alt="Kebun pertanian" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Kebun Pertanian</h3>
+                        <p>Area tanaman dan perkebunan.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/tanaman-pepaya.jpeg"
-                         alt="Tanaman pepaya">
-                    <figcaption>Tanaman Pepaya</figcaption>
-                </figure>
+                         alt="Tanaman pepaya" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Tanaman Pepaya</h3>
+                        <p>Tanaman buah yang dibudidayakan.</p>
+                    </div>
+                </article>
 
-                <figure>
+                <article class="gallery-card">
                     <img src="assets/img/kebun-buah.jpeg"
-                         alt="Kebun buah">
-                    <figcaption>Kebun Buah</figcaption>
-                </figure>
+                         alt="Kebun buah" loading="lazy">
+                    <div class="gallery-caption">
+                        <h3>Kebun Buah</h3>
+                        <p>Dokumentasi tanaman buah di kebun.</p>
+                    </div>
+                </article>
 
             </div>
         </section>
-
-        <!-- LIGHTBOX -->
-        <div id="lightbox" class="lightbox">
-
-            <button id="tutupLightbox" type="button">
-                &times;
-            </button>
-
-            <img id="gambarBesar" src="" alt="Foto diperbesar">
-
-            <p id="keteranganFoto"></p>
-
-        </div>
-
     </main>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 Kelompok Tani Petani Untuk Sukses</p>
+    <!-- Tampilan foto saat diklik -->
+    <div class="gallery-lightbox" id="galleryLightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+        <button class="lightbox-prev" id="lightboxPrev" aria-label="Foto sebelumnya">&#10094;</button>
+        <figure>
+            <img id="lightboxImage" src="" alt="Foto diperbesar">
+            <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+        <button class="lightbox-next" id="lightboxNext" aria-label="Foto berikutnya">&#10095;</button>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Kelompok Tani Petani Untuk Sukses. Semua Hak Dilindungi.</p>
     </footer>
 
-    <!-- JAVASCRIPT -->
-    <script src="assets/js/utama.js"></script>
+    <script>
+        const cards = [...document.querySelectorAll(".gallery-card")];
+        const lightbox = document.getElementById("galleryLightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const lightboxCaption = document.getElementById("lightboxCaption");
+        const closeButton = document.getElementById("lightboxClose");
+        const prevButton = document.getElementById("lightboxPrev");
+        const nextButton = document.getElementById("lightboxNext");
+
+        let currentPhoto = 0;
+
+        function showPhoto(index) {
+            currentPhoto = (index + cards.length) % cards.length;
+            const card = cards[currentPhoto];
+            const img = card.querySelector("img");
+
+            lightboxImage.src = img.src;
+            lightboxImage.alt = img.alt;
+            lightboxCaption.textContent =
+                card.querySelector("h3").textContent;
+            lightbox.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closePhoto() {
+            lightbox.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        cards.forEach((card, index) => {
+            card.addEventListener("click", () => showPhoto(index));
+        });
+
+        closeButton.addEventListener("click", closePhoto);
+        prevButton.addEventListener("click", () => showPhoto(currentPhoto - 1));
+        nextButton.addEventListener("click", () => showPhoto(currentPhoto + 1));
+
+        lightbox.addEventListener("click", (event) => {
+            if (event.target === lightbox) closePhoto();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (!lightbox.classList.contains("show")) return;
+            if (event.key === "Escape") closePhoto();
+            if (event.key === "ArrowRight") showPhoto(currentPhoto + 1);
+            if (event.key === "ArrowLeft") showPhoto(currentPhoto - 1);
+        });
+    </script>
 
 </body>
 </html>
